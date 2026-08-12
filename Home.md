@@ -1,5 +1,3 @@
-Welcome to the Music-Sync wiki!
-=======
 # Music Sync GitHub Wiki
 
 Welcome to the **Music Sync** official documentation wiki. This wiki provides technical guides, setup instructions, architecture deep-dives, and troubleshooting tips for maintaining your self-hosted Music Sync instance.
