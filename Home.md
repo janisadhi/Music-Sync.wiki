@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 Welcome to the Music-Sync wiki!
 =======
 # Music Sync GitHub Wiki
