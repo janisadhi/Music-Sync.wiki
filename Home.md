@@ -1,6 +1,3 @@
-<<<<<<< HEAD
-Welcome to the Music-Sync wiki!
-=======
 # Music Sync GitHub Wiki
 
 Welcome to the **Music Sync** official documentation wiki. This wiki provides technical guides, setup instructions, architecture deep-dives, and troubleshooting tips for maintaining your self-hosted Music Sync instance.
@@ -22,7 +19,6 @@ Welcome to the **Music Sync** official documentation wiki. This wiki provides te
 - ⚡ **Flexible Watch Modes**: Switch between full playlist monitoring (**Whole Playlist**) or fast delta syncing (**Last N Songs**).
 - 🎵 **High-Fidelity Audio Extraction**: Uses `yt-dlp` and `FFmpeg` to extract audio encoded in Opus format with embedded ID3 metadata tags.
 - 🎤 **Synchronized Lyrics (.lrc)**: Fetches timestamped lyrics automatically via [LRCLIB API](https://lrclib.net/).
-- 🔐 **Secure Authentication**: Native JWT authentication with PBKDF2-HMAC-SHA256 password hashing.
+- 🔐 **Authentication & Security**: Custom administrative password protection and route security.
 - 📊 **Interactive Web Dashboard**: React 19 UI featuring live playback, interactive lyric viewer, task control switches, and real-time logs.
 - 🐳 **Docker-Native**: Easy single-command deployment with Docker Compose orchestrating PostgreSQL, FastAPI backend, and Nginx frontend.
->>>>>>> 9561672 (Add GitHub Wiki documentation pages)
