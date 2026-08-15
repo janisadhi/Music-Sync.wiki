@@ -2,40 +2,40 @@
 * **[System Overview](System-Overview)**
 
 * **Architecture**
-  * [Overview](Architecture/Architecture-Overview)
-  * [Components](Architecture/Component-Architecture)
-  * [Runtime](Architecture/Runtime-Architecture)
-  * [Data Flow](Architecture/Data-Flow)
-  * [Authentication](Architecture/Authentication-and-Authorization)
-  * [Integrations](Architecture/External-Integrations)
+  * [Overview](Architecture-Overview)
+  * [Components](Component-Architecture)
+  * [Runtime](Runtime-Architecture)
+  * [Data Flow](Data-Flow)
+  * [Authentication](Authentication-and-Authorization)
+  * [Integrations](External-Integrations)
 
 * **Codebase Guide**
-  * [Structure](Codebase-Guide/Repository-Structure)
-  * [Responsibilities](Codebase-Guide/Module-Responsibilities)
-  * [Core Logic](Codebase-Guide/Core-Domain-Logic)
-  * [Workflows](Codebase-Guide/Important-Workflows)
+  * [Structure](Repository-Structure)
+  * [Responsibilities](Module-Responsibilities)
+  * [Core Logic](Core-Domain-Logic)
+  * [Workflows](Important-Workflows)
 
 * **Database**
-  * [Overview](Database/Database-Overview)
-  * [Schema](Database/Schema)
-  * [Relationships](Database/Relationships)
-  * [Data Lifecycle](Database/Data-Lifecycle)
+  * [Overview](Database-Overview)
+  * [Schema](Schema)
+  * [Relationships](Relationships)
+  * [Data Lifecycle](Data-Lifecycle)
 
 * **API**
-  * [Overview](API/API-Overview)
-  * [Endpoints](API/Endpoints)
-  * [Authentication](API/Authentication)
-  * [Error Handling](API/Error-Handling)
+  * [Overview](API-Overview)
+  * [Endpoints](Endpoints)
+  * [Authentication](Authentication)
+  * [Error Handling](Error-Handling)
 
 * **Development**
-  * [Local Setup](Development/Local-Setup)
-  * [Configuration](Development/Configuration)
-  * [Testing](Development/Testing)
+  * [Local Setup](Local-Setup)
+  * [Configuration](Configuration)
+  * [Testing](Testing)
 
 * **Operations**
-  * [Build](Operations/Build)
-  * [Deployment](Operations/Deployment)
-  * [Monitoring](Operations/Monitoring)
+  * [Build](Build)
+  * [Deployment](Deployment)
+  * [Monitoring](Monitoring)
 
 * **Security & Governance**
   * [Security Model](Security)
