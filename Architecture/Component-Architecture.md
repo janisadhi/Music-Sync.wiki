@@ -26,6 +26,7 @@
   - **Removal Handling**: When videos are removed from a YouTube playlist:
     - If `delete_local_file_on_playlist_removal == True`: unlinks local audio (`file_path`) and lyrics (`lyrics_path`) files from disk before deleting the `Song` row.
     - If `False`: deletes the `Song` row only, leaving files on disk intact.
+  - **Unavailable Status Persistence**: Once a song is marked `unavailable` (due to non-retryable errors or age/region restrictions), periodic playlist scans do **not** automatically reset its status to `pending`. It will only be re-queued for download when manually reset by a user (via `POST /songs/{id}/retry-download`).
   - **Watch Mode Protection**: When `watch_mode == 'last_n'`, deletion handling is skipped (`skip_deletions=True`) to prevent accidental deletion of older playlist tracks not returned in the slice.
 
 ---
