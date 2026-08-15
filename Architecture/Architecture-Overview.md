@@ -71,7 +71,7 @@ graph TD
 ```
 
 > [!TIP]
-> View vector SVG version: [architecture.svg](file:///home/janis/Music-Sync/Wiki/Architecture/architecture.svg)
+> View vector SVG version: [architecture.svg](architecture.svg)
 
 
 ---
