@@ -76,4 +76,17 @@
 - **Responsibility**: Manages runtime settings stored in PostgreSQL `app_settings` (ID = 1).
 - **Key Operations**:
   - `get()`: Returns current settings, auto-seeding defaults if empty.
-  - `update()`: Updates settings using `Ellipsis` (`...`) default parameters to allow explicit `None` clearing (e.g. clearing `youtube_cookies` or `playlist_watch_limit`).
+  - `update()`: Updates settings using `Ellipsis` (`...`) default parameters to allow explicit `None` clearing (e.g. clearing `youtube_cookies`, `playlist_watch_limit`, or metadata preferences).
+
+---
+
+### 7. Metadata Microservice & Enrichment Pipeline (`metadata_service/`)
+
+- **Service**: Standalone FastAPI container running on port 8001 (`metadata_service/main.py`)
+- **Responsibility**: Autotags downloaded tracks using MusicBrainz and Beets metadata scoring, embeds Mutagen tags, and renames files in lockstep.
+- **Key Subsystems**:
+  - **Directory Scanner (`scanner.py`)**: Discovers tracks eligible for enrichment across both `<Playlist>/music/` and `<Playlist>/no-lyrics/` subdirectories.
+  - **Title Normalizer (`normalizer.py`)**: Strips YouTube noise tags (`(Official Audio)`, `[Visualizer]`, `(MV)`, etc.) and resolves artist priority hierarchy (prefers title-extracted artist over uploader topic channel).
+  - **MusicBrainz Client & Candidate Matcher (`musicbrainz.py`, `matcher.py`)**: Queries MusicBrainz REST API and scores recording candidates (`HIGH`, `MEDIUM`, `LOW` confidence).
+  - **Mutagen Tag Writer (`tag_writer.py`)**: Embeds ID3, VorbisComments (`.opus`, `.flac`), and MP4 tags into physical audio files with post-write verification.
+  - **Lockstep File Organizer (`organizer.py`)**: Atomically renames audio files and matching `.lrc` lyrics files to `Artist Name - Music Title.ext`. Respects `auto_rename_files` settings and handles fallback path resolution for tracks in `no-lyrics/`.

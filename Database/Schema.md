@@ -71,13 +71,39 @@ Stores rich ID3/Opus metadata for successfully downloaded media (Music Library D
 | `thumbnail_url` | `TEXT` | Yes | None | High-res cover art URL |
 | `artwork_path` | `TEXT` | Yes | None | Local path to cached cover art image |
 | `artwork_embedded` | `BOOLEAN` | **No** | `false` | Embedded artwork flag |
-| `metadata_state` | `VARCHAR(50)` | **No** | `'raw'` | Metadata extraction state |
+| `metadata_state` | `VARCHAR(50)` | **No** | `'raw'` | Metadata extraction state (`raw`, `processing`, `enriched`, `low_confidence`, `failed`) |
+| `beets_metadata_edited` | `BOOLEAN` | **No** | `false` | Beets autotagging edit flag |
 | `created_at` | `TIMESTAMP` | **No** | `now()` | Timestamp created |
 | `updated_at` | `TIMESTAMP` | **No** | `now()` | Timestamp updated |
 
 ---
 
-## 4. Table: `app_settings`
+## 4. Table: `track_metadata_history`
+
+Audit trail log for metadata enrichment actions.
+
+| Column Name | Data Type | Nullable | Default | Constraints & Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `INTEGER` | **No** | `nextval(...)` | Primary Key |
+| `downloaded_track_id` | `INTEGER` | **No** | None | Foreign Key -> `downloaded_tracks.id` (ON DELETE CASCADE) |
+| `action` | `VARCHAR(100)` | **No** | None | Audit action string (e.g. `metadata_enrichment_high`) |
+| `previous_metadata` | `TEXT` | Yes | None | JSON snapshot of metadata prior to enrichment |
+| `new_metadata` | `TEXT` | Yes | None | JSON snapshot of resolved metadata |
+| `previous_filename` | `TEXT` | Yes | None | File path prior to renaming |
+| `new_filename` | `TEXT` | Yes | None | File path post-renaming |
+| `previous_lyrics_filename` | `TEXT` | Yes | None | Lyrics path prior to lockstep relocation |
+| `new_lyrics_filename` | `TEXT` | Yes | None | Lyrics path post-relocation |
+| `match_source` | `VARCHAR(50)` | Yes | None | Match provider (e.g. `musicbrainz`) |
+| `match_confidence` | `VARCHAR(20)` | Yes | None | Confidence rating (`HIGH`, `MEDIUM`, `LOW`) |
+| `musicbrainz_recording_id` | `VARCHAR(100)` | Yes | None | MusicBrainz Recording MBID |
+| `musicbrainz_artist_id` | `VARCHAR(100)` | Yes | None | MusicBrainz Artist MBID |
+| `status` | `VARCHAR(50)` | **No** | None | Status (`success`, `low_confidence`, `failed`) |
+| `error_message` | `TEXT` | Yes | None | Error log or scoring reason |
+| `created_at` | `TIMESTAMP` | **No** | `now()` | Timestamp created |
+
+---
+
+## 5. Table: `app_settings`
 
 Single-row configuration table (`id = 1`).
 
@@ -96,6 +122,10 @@ Single-row configuration table (`id = 1`).
 | `youtube_playlist_url` | `VARCHAR` | Yes | `None` | Legacy single-playlist URL |
 | `download_directory` | `VARCHAR` | Yes | `None` | Database setting column for download directory |
 | `youtube_cookies` | `TEXT` | Yes | `None` | Plaintext Netscape cookie file content |
+| `auto_scan_metadata_enabled` | `BOOLEAN` | **No** | `true` | Auto-trigger metadata scan post-download |
+| `auto_rename_files` | `BOOLEAN` | **No** | `true` | Rename files to `Artist - Title.ext` |
+| `min_confidence_threshold` | `VARCHAR(20)` | **No** | `'MEDIUM'` | Minimum MusicBrainz confidence (`MEDIUM` or `HIGH`) |
+| `clean_youtube_titles` | `BOOLEAN` | **No** | `true` | Strip YouTube noise tags (`(Official Audio)`, etc.) |
 | `updated_at` | `TIMESTAMP` | **No** | `now()` | Timestamp updated |
 
 ---

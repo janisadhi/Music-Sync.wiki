@@ -24,6 +24,7 @@ Music-Sync/
 │   ├── api/                          # REST Endpoint Routers & Schemas
 │   │   ├── auth.py                   # User auth (/api/auth/*) & admin seeding
 │   │   ├── dashboard.py              # Aggregated status router (/dashboard)
+│   │   ├── metadata.py               # Metadata service router (/api/metadata/*)
 │   │   ├── playlists.py              # Playlist CRUD & single sync (/playlists)
 │   │   ├── schemas.py                # Pydantic API response & request models
 │   │   ├── settings.py               # Application settings endpoint (/settings)
@@ -36,14 +37,12 @@ Music-Sync/
 │   │   ├── runtime.py                # Application singletons (scheduler, workers)
 │   │   └── ytdlp.py                  # yt-dlp options builder & Netscape cookie manager
 │   ├── database/                     # Persistence Layer
-│   │   ├── models.py                 # SQLAlchemy ORM models (Playlist, Song, etc.)
+│   │   ├── models.py                 # SQLAlchemy ORM models (Playlist, Song, DownloadedTrack, etc.)
 │   │   └── session.py                # Engine, SessionLocal, & get_db dependency
 │   ├── downloader/                   # Audio Downloader Subsystem
 │   │   ├── service.py                # SongDownloader service & retry engine
 │   │   ├── worker.py                 # DownloaderWorker daemon thread
 │   │   └── test_*.py                 # Unit tests for downloader service & worker
-│   ├── library/                      # Music Library Subsystem
-│   │   └── __init__.py               # Reserved for future Beets integration
 │   ├── lyrics/                       # Lyrics Subsystem
 │   │   ├── service.py                # LyricsService (LRCLIB client & .lrc writer)
 │   │   ├── worker.py                 # LyricsWorker daemon thread
@@ -63,6 +62,21 @@ Music-Sync/
 │   ├── main.py                       # FastAPI entrypoint, lifespan manager, CORS
 │   ├── test_configurable_watcher.py  # Unit tests for watcher modes
 │   └── test_playlist_folder_name.py  # Unit tests for path sanitization
+│
+├── metadata_service/                 # Metadata Microservice Package (Port 8001)
+│   ├── beets_adapter.py              # Beets CLI & Python module wrapper
+│   ├── beets_config.yaml             # Beets configuration file
+│   ├── config.py                     # Service settings & path configs
+│   ├── main.py                       # FastAPI entrypoint & router
+│   ├── matcher.py                    # Candidate scoring & confidence classifier
+│   ├── musicbrainz.py                # MusicBrainz REST API client
+│   ├── normalizer.py                 # YouTube title noise cleaner & artist priority parser
+│   ├── organizer.py                  # Lockstep file relocation & fallback resolver
+│   ├── processor.py                  # MetadataProcessor orchestration engine
+│   ├── scanner.py                    # DirectoryScanner file discovery runner
+│   ├── schemas.py                    # Pydantic schemas & response models
+│   ├── tag_writer.py                 # Mutagen tag embedding & post-write verifier
+│   └── tests/                        # Unit test suite for matcher, normalizer, organizer, scanner
 │
 ├── dashboard/                        # React 19 Frontend SPA Web Application
 │   ├── public/                       # Static public assets (favicons, icons)

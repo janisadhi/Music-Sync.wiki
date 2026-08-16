@@ -105,9 +105,9 @@ sequenceDiagram
                 LS->>FS: Write /downloads/<Playlist>/music/<Title>.lrc
                 LS->>DB: UPDATE songs SET lyrics_status='downloaded', lyrics_path=...
             else Lyrics Unavailable (404 / No Match)
+                LRC-->>LS: Synced LRC Content
                 LS->>FS: Move audio file to /downloads/<Playlist>/no-lyrics/<Title>.opus
-                LS->>DB: UPDATE songs SET lyrics_status='unavailable', file_path=new_path
-                Note over DB,LS: BUG-01 Note: downloaded_tracks.file_path is currently NOT updated
+                LS->>DB: UPDATE songs & downloaded_tracks SET file_path=new_path, lyrics_status='unavailable'
             end
         end
     end
@@ -115,7 +115,55 @@ sequenceDiagram
 
 ---
 
-## 4. Reconciler Removal Workflow
+## 4. Metadata Scan & Enrichment Workflow
+
+This flow details how downloaded tracks are processed for MusicBrainz autotagging, Mutagen tag embedding, and lockstep file renaming.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant UI as Dashboard UI
+    participant MS as MetadataProcessor
+    participant DB as PostgreSQL DB
+    participant MB as MusicBrainz REST API
+    participant TW as Mutagen TagWriter
+    participant ORG as FileOrganizer
+    participant FS as Local Filesystem
+
+    UI->>MS: POST /api/metadata/scan (force_reprocess)
+    MS->>DB: Query eligible DownloadedTrack records (file_path on disk)
+    DB-->>MS: List of DownloadedTracks
+    
+    loop For each DownloadedTrack
+        MS->>MS: Parse YouTube title & resolve artist hierarchy
+        MS->>MB: GET /ws/2/recording?query=title+artist
+        MB-->>MS: List of candidate recordings
+        MS->>MS: CandidateMatcher scores candidates (HIGH, MEDIUM, LOW)
+        
+        alt Confidence meets min_confidence_threshold
+            MS->>DB: UPDATE downloaded_tracks title, artist, album, year, state='enriched'
+        else Low Confidence Match
+            MS->>DB: UPDATE downloaded_tracks state='low_confidence'
+        end
+        
+        MS->>TW: write_tags(file_path, tags)
+        TW->>FS: Embed VorbisComment / ID3 tags into Opus / MP3
+        TW->>TW: verify_written_tags()
+        
+        alt auto_rename_files is True
+            MS->>ORG: rename_track_and_lyrics()
+            ORG->>FS: Rename audio & .lrc files to "Artist - Title.ext"
+            ORG->>DB: UPDATE downloaded_tracks & songs SET file_path, lyrics_path
+        end
+        
+        MS->>DB: INSERT INTO track_metadata_history (audit snapshot)
+        MS->>DB: COMMIT (per track)
+    end
+```
+
+---
+
+## 5. Reconciler Removal Workflow
 
 This flow details what happens when a video is removed from a YouTube playlist.
 

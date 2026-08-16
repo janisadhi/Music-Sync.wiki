@@ -1,6 +1,6 @@
 # Music Sync — Technical Wiki
 
-**Music Sync** is an automated, self-hosted service that synchronizes YouTube Music playlists with a local music library. It downloads high-quality Opus audio via `yt-dlp`, embeds artwork and metadata, fetches synchronized `.lrc` lyrics from LRCLIB.net, and exposes a React 19 web dashboard for management.
+**Music Sync** is an automated, self-hosted service that synchronizes YouTube Music playlists with a local music library. It downloads high-quality Opus audio via `yt-dlp`, embeds artwork and metadata, fetches synchronized `.lrc` lyrics from LRCLIB.net, enriches track metadata via MusicBrainz and Beets autotagging, and exposes a React 19 web dashboard for monitoring and management.
 
 ---
 

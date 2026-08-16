@@ -18,20 +18,21 @@ The core goal of the project is to provide a reliable, local-first media synchro
 - **Decoupled Asynchronous Processing**: Discovery (scanning), downloading, and lyrics fetching operate independently through database-backed queues.
 - **Audio Extraction & Metadata Tagging**: Uses `yt-dlp` for flat extraction and media downloads, AtomicParsley/Mutagen for metadata tagging, and Deno JS challenge solving for YouTube EJS anti-bot mechanisms.
 - **Synchronized Lyrics (.lrc)**: Automatically queries LRCLIB using title-sanitizing heuristics and embeds or places `.lrc` files adjacent to track files.
+- **High-Precision Metadata Enrichment**: Autotags tracks using Beets and MusicBrainz REST API candidate scoring (HIGH/MEDIUM/LOW confidence), embeds VorbisComments/ID3 tags via Mutagen, and atomically renames audio and `.lrc` files in lockstep.
 - **Netscape Cookie Integration**: Supports custom Netscape cookie files stored securely in database settings for syncing age-restricted or private YouTube playlists.
 - **State-Aware Retries & Backoff**: Automatically handles transient network or post-processing errors using exponential backoff up to configurable retry limits.
-- **Interactive Web SPA**: React 19 single-page web app providing real-time worker metrics, audio player with line-by-line synchronized lyrics, system health monitoring, and authentication.
+- **Interactive Web SPA**: React 19 single-page web app providing real-time worker metrics, audio player with line-by-line synchronized lyrics, metadata enrichment management, track audit logs, and runtime settings configuration.
 
 ---
 
 ## System Operational Model
 
-Music-Sync operates under a 3-tier runtime execution model:
+Music-Sync operates under a 4-tier runtime execution model:
 
 ```text
 ┌────────────────────────────────────────────────────────────────────────┐
 │                        User & API Interface Layer                      │
-│                  FastAPI REST Endpoints + React 19 SPA                 │
+│            FastAPI REST Endpoints + React 19 Management SPA            │
 └───────────────────────────────────┬────────────────────────────────────┘
                                     │
 ┌───────────────────────────────────▼────────────────────────────────────┐
@@ -39,6 +40,7 @@ Music-Sync operates under a 3-tier runtime execution model:
 │   • APScheduler Trigger Engine (Periodic Sync Discovery)                │
 │   • Downloader Worker Thread (Continuous Audio Extraction Queue)        │
 │   • Lyrics Worker Thread (Continuous LRCLIB Fetch Queue)                │
+│   • Metadata Microservice (MusicBrainz Search, Beets Autotagging)      │
 └───────────────────────────────────┬────────────────────────────────────┘
                                     │
 ┌───────────────────────────────────▼────────────────────────────────────┐
@@ -52,8 +54,9 @@ Music-Sync operates under a 3-tier runtime execution model:
 
 ## Deployment Topology
 
-The application is fully containerized as a 3-service Docker Compose stack:
+The application is fully containerized as a 4-service Docker Compose stack:
 
-1. **`postgres` Service**: PostgreSQL 17 database container handling persistence for synchronization queues, rich track metadata, app settings, and user credentials.
+1. **`postgres` Service**: PostgreSQL 17 database container handling persistence for synchronization queues, rich track metadata, track metadata history, app settings, and user credentials.
 2. **`app` Service**: FastAPI Python 3.14-slim backend executing REST routers, background worker threads (`DownloaderWorker`, `LyricsWorker`), APScheduler, `yt-dlp`, Deno JS runtime, and FFmpeg.
-3. **`dashboard` Service**: Nginx web server container serving the pre-built React 19 static SPA bundle and reverse-proxying API calls.
+3. **`metadata` Service**: FastAPI microservice container executing Beets autotagging, MusicBrainz API queries, Mutagen tag writing, and lockstep file organization.
+4. **`dashboard` Service**: Nginx web server container serving the pre-built React 19 static SPA bundle and reverse-proxying API calls.

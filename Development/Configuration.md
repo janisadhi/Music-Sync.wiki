@@ -38,3 +38,7 @@ Persisted in PostgreSQL (`app_settings` ID = 1) and dynamically updated at runti
 | `playlist_watch_limit` | `null` | `int` or `null` | Number of items to scan when watch mode is `last_n` |
 | `delete_local_file_on_playlist_removal` | `false` | `boolean` | Unlink local audio/lyrics files when videos disappear |
 | `youtube_cookies` | `null` | Netscape text | Custom Netscape cookie file content |
+| `auto_scan_metadata_enabled` | `true` | `boolean` | Auto-trigger metadata autotagging post-download |
+| `auto_rename_files` | `true` | `boolean` | Rename audio & `.lrc` files to `Artist - Title.ext` |
+| `min_confidence_threshold` | `'MEDIUM'` | `'MEDIUM'`, `'HIGH'` | Minimum MusicBrainz match confidence required |
+| `clean_youtube_titles` | `true` | `boolean` | Strip YouTube noise tags (`(Official Audio)`, etc.) |

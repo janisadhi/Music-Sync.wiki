@@ -81,7 +81,19 @@ Complete reference catalog of all API endpoints implemented in the codebase.
 
 ---
 
-## 7. System Health Endpoint (`app/main.py`)
+## 7. Metadata Router (`app/api/metadata.py` & `metadata_service/main.py`)
+
+| HTTP Method | Path | Description | Request Body | Auth Required |
+| :--- | :--- | :--- | :--- | :--- |
+| `GET` | `/api/metadata/status` | Current scan status & database library metrics | None | No* |
+| `POST` | `/api/metadata/scan` | Launch background library metadata autotagging scan | Query `force_reprocess` | No* |
+| `GET` | `/api/metadata/results` | Paginated track metadata results (query `page`, `limit`, `state`) | None | No* |
+| `POST` | `/api/metadata/enrich/{id}` | Manually trigger enrichment for single track by ID | None | No* |
+| `GET` | `/api/metadata/tracks/{id}` | Track detail view & metadata audit history logs | None | No* |
+
+---
+
+## 8. System Health Endpoint (`app/main.py`)
 
 | HTTP Method | Path | Description | Request Body | Auth Required |
 | :--- | :--- | :--- | :--- | :--- |
